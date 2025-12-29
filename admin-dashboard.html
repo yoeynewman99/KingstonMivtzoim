@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+<h2>Orders</h2>
+<div id="orders"></div>
+</div>
+<script>
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+orders.forEach(o => {
+orders.innerHTML += `<div class="card"><strong>${o.fname} ${o.lname}</strong><br>${o.email}<br>${o.phone}<br>Payment: ${o.payment}<br><img src="${o.image}" style="width:100%"></div>`;
+});
+</script>
+</body>
+</html>
